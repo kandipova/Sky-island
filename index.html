@@ -3,161 +3,321 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky Island | Official Showcase</title>
+<title>Sky Island</title>
 
 <style>
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-family:system-ui,sans-serif;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
 }
 
 body{
-  background:linear-gradient(135deg,#020617,#020b3f,#001a4d);
-  color:#e5e7eb;
+  background:#000;
+  color:white;
 }
 
-/* ===== HERO ===== */
-.hero{
-  min-height:100vh;
+/* ===== SCENE ===== */
+.scene{
+  position:fixed;
+  inset:0;
   display:flex;
-  flex-direction:column;
   justify-content:center;
   align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* BACKGROUND */
+.scene::before{
+  content:"";
+  position:absolute;
+  inset:-10%;
+  background-image:var(--bg);
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.15);
+}
+
+.scene.active::before{
+  animation:bgZoom 14s ease forwards;
+}
+
+/* DEFAULT OVERLAY (SEMUA SCENE) */
+.scene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.88),
+    rgba(0,0,0,.6),
+    rgba(0,0,0,.45)
+  );
+}
+
+/* ===== HERO SPLASH KHUSUS (LEBIH TERANG) ===== */
+#heroSplash::after{
+  background:rgba(0,0,0,.25);
+}
+
+/* CONTENT */
+.wrapper{
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:24px;
   text-align:center;
-  padding:32px;
 }
 
-.hero h1{
-  font-size:48px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:#ffffff;
+/* IMAGE CONTENT */
+.image-box{
+  max-width:900px;
+  margin:0 auto 30px;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 35px 90px rgba(0,0,0,.85);
+  opacity:0;
+  transform:translateY(24px);
 }
 
-.hero p{
-  margin-top:16px;
-  max-width:600px;
-  font-size:16px;
+.scene.active .image-box{
+  animation:fadeUp .45s ease forwards;
+}
+
+.image-box img{
+  width:100%;
+  display:block;
+}
+
+/* ===== HERO SPLASH ===== */
+.hero-splash{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+
+.hero-box{
+  max-width:480px;
+  width:85%;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,.9);
+  opacity:0;
+  transform:scale(.85);
+}
+
+.scene.active .hero-box{
+  animation:heroIn .8s cubic-bezier(.19,1,.22,1) forwards;
+}
+
+.hero-box img{
+  width:100%;
+  display:block;
+  /* enhancement khusus hero */
+  filter:brightness(1.15) contrast(1.05);
+}
+
+.hero-text{
+  font-size:12px;
+  letter-spacing:3px;
+  opacity:0;
+}
+
+.scene.active .hero-text{
+  animation:heroText .6s ease forwards;
+  animation-delay:.4s;
+}
+
+/* TEXT */
+h1{
+  font-size:52px;
+  letter-spacing:6px;
+  margin-bottom:18px;
+  text-transform:uppercase;
+}
+
+h2{
+  font-size:34px;
+  margin-bottom:14px;
+}
+
+p{
+  font-size:15px;
   color:#c7d2fe;
+  margin-bottom:26px;
+  letter-spacing:1px;
 }
 
-.hero img{
-  margin-top:40px;
-  max-width:90%;
-  border-radius:20px;
-  box-shadow:0 30px 80px rgba(0,0,0,.6);
+/* DIVIDER */
+.divider{
+  width:140px;
+  height:2px;
+  margin:18px auto 20px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  opacity:.7;
 }
 
 /* BUTTON */
 .btn{
-  margin-top:28px;
-  padding:14px 38px;
+  padding:15px 44px;
+  border:none;
   border-radius:999px;
   background:linear-gradient(135deg,#2563eb,#4f46e5);
   color:white;
-  text-decoration:none;
-  font-weight:600;
-  box-shadow:0 0 30px rgba(79,70,229,.5);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  margin:6px;
+  box-shadow:0 0 35px rgba(79,70,229,.55);
 }
 
-/* ===== SECTION ===== */
-.section{
-  padding:80px 24px;
-  max-width:1200px;
-  margin:auto;
+/* SOCIAL */
+.social{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
 }
 
-.section h2{
-  text-align:center;
-  font-size:32px;
-  margin-bottom:16px;
+/* ANIMATION */
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
-.section p{
-  text-align:center;
-  max-width:700px;
-  margin:0 auto 50px;
-  color:#c7d2fe;
+@keyframes bgZoom{
+  to{transform:scale(1)}
 }
 
-/* ===== GALLERY ===== */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:24px;
+@keyframes heroIn{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
 }
 
-.gallery img{
-  width:100%;
-  border-radius:18px;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);
-  transition:.3s ease;
-}
-
-.gallery img:hover{
-  transform:scale(1.04);
-}
-
-/* ===== FOOTER ===== */
-footer{
-  text-align:center;
-  padding:30px;
-  font-size:13px;
-  color:#9ca3af;
+@keyframes heroText{
+  to{
+    opacity:.7;
+    transform:translateY(0);
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <h1>SKY ISLAND</h1>
-  <p>
-    A premium sky-based racing and exploration map.
-    Designed for speed, atmosphere, and visual immersion.
-  </p>
-
-  <!-- HERO IMAGE -->
-  <img src="hero.jpg" alt="Sky Island Hero">
-
-  <!-- INSTAGRAM BUTTON -->
-  <a class="btn" href="https://www.instagram.com/kandi_idn?igsh=MTdvaXZsbmN0Yzc3YQ==" target="_blank">
-    Visit Instagram
-  </a>
-</section>
-
-<!-- ABOUT -->
-<section class="section">
-  <h2>About The Map</h2>
-  <p>
-    Sky Island is focused on high-speed racing while also offering
-    relaxing routes for players who want to enjoy the journey.
-    Every area is crafted with atmosphere, lighting, and scale in mind.
-  </p>
-</section>
-
-<!-- GALLERY -->
-<section class="section">
-  <h2>World Showcase</h2>
-  <p>
-    A glimpse into the environments, structures, and atmosphere of Sky Island.
-  </p>
-
-  <div class="gallery">
-    <img src="scene1.jpg" alt="Scene 1">
-    <img src="scene2.jpg" alt="Scene 2">
-    <img src="scene3.jpg" alt="Scene 3">
-    <img src="scene4.jpg" alt="Scene 4">
-    <img src="scene5.jpg" alt="Scene 5">
+<!-- 0 OPEN -->
+<div class="scene active" style="--bg:url('hero.jpg')">
+  <div class="wrapper">
+    <h1>SKY ISLAND</h1>
+    <div class="divider"></div>
+    <p>SHOW WHO IS THE FASTEST</p>
+    <button class="btn" onclick="nextScene()">OPEN</button>
   </div>
-</section>
+</div>
 
-<footer>
-  © 2026 Sky Island • Created by Kandi
-</footer>
+<!-- 1 HERO SPLASH (CLICK ANYWHERE) -->
+<div class="scene" id="heroSplash" style="--bg:url('hero.jpg')" onclick="nextScene()">
+  <div class="hero-splash">
+    <div class="hero-box">
+      <img src="hero.jpg" alt="Hero">
+    </div>
+    <div class="hero-text">by_and</div>
+  </div>
+</div>
+
+<!-- 2 SCENE 1 -->
+<div class="scene" style="--bg:url('scene1.jpg')">
+  <div class="wrapper">
+    <div class="image-box">
+      <img src="scene1.jpg">
+    </div>
+    <h2>Sky Island Core</h2>
+    <p>The central hub floating above the clouds.</p>
+    <button class="btn" onclick="nextScene()">NEXT</button>
+  </div>
+</div>
+
+<!-- 3 SCENE 2 -->
+<div class="scene" style="--bg:url('scene2.jpg')">
+  <div class="wrapper">
+    <div class="image-box">
+      <img src="scene2.jpg">
+    </div>
+    <h2>Racing Path</h2>
+    <p>High-speed tracks designed for precision.</p>
+    <button class="btn" onclick="nextScene()">NEXT</button>
+  </div>
+</div>
+
+<!-- 4 SCENE 3 -->
+<div class="scene" style="--bg:url('scene3.jpg')">
+  <div class="wrapper">
+    <div class="image-box">
+      <img src="scene3.jpg">
+    </div>
+    <h2>Exploration Zone</h2>
+    <p>A calm route for players who want to explore.</p>
+    <button class="btn" onclick="nextScene()">NEXT</button>
+  </div>
+</div>
+
+<!-- 5 FINAL -->
+<div class="scene" style="--bg:url('scene4.jpg')">
+  <div class="wrapper">
+    <div class="image-box">
+      <img src="scene4.jpg">
+    </div>
+    <h2>Join Sky Island</h2>
+    <p>Play the map and stay connected.</p>
+
+    <div class="social">
+      <a class="btn" href="https://www.roblox.com/share?code=b50b8eff75768f47ab21aa39b9be612d&type=ExperienceDetails&stamp=1767856937522" target="_blank">Open Map</a>
+      <a class="btn" href="https://discord.gg/AuSmbbcJ" target="_blank">Discord</a>
+      <a class="btn" href="https://www.tiktok.com/@and_skyis?_r=1&_t=ZS-92tVVNAb70S" target="_blank">TikTok</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let current = 0;
+const scenes = document.querySelectorAll(".scene");
+let locked = false;
+
+function nextScene(){
+  if(locked) return;
+  locked = true;
+  setTimeout(()=>locked=false,450);
+
+  scenes[current].classList.remove("active");
+  current++;
+  if(current >= scenes.length){
+    current = scenes.length - 1;
+  }
+  scenes[current].classList.add("active");
+}
+</script>
 
 </body>
 </html>
